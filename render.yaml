@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: discord-image-stream
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: TARGET_CHANNEL_ID
+        sync: false
+      - key: NAX_IMAGES
+        sync: false
+    autoDeploy: true
