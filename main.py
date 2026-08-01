@@ -81,7 +81,11 @@ async def on_ready():
         logging.error("Channel not found")
         return
     manager.images.clear()
-    async for msg in ch.history(limit=500):
+
+    #messages = [msg async for msg in ch.history(limit=50)]
+
+    #for msg in reversed(messages):
+    async for msg in ch.history(limit=50):
         if msg.author.bot:
             continue
         for att in msg.attachments:
@@ -90,7 +94,9 @@ async def on_ready():
                 break
         if len(manager.images) >= MAX_IMAGES:
             break
+    manager.images.reverse()
     logging.info("Cached %d images", len(manager.images))
+
 
 @client.event
 async def on_message(message):
