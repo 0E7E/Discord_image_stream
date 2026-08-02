@@ -81,10 +81,6 @@ async def on_ready():
         logging.error("Channel not found")
         return
     manager.images.clear()
-
-    #messages = [msg async for msg in ch.history(limit=50)]
-
-    #for msg in reversed(messages):
     async for msg in ch.history(limit=50):
         if msg.author.bot:
             continue
@@ -96,14 +92,18 @@ async def on_ready():
             break
     manager.images.reverse()
     logging.info("Cached %d images", len(manager.images))
-
-
+    await ch.send(
+        f"✅ 初期化完了\n"
+        f"キャッシュ画像数: {len(manager.images)}枚"
+    )
+    
 @client.event
 async def on_message(message):
     if message.author.bot or message.channel.id != TARGET_CHANNEL_ID:
         return
     for att in message.attachments:
         await cache_attachment(att, message.author.name, message.created_at)
+        await message.channel.send("画像を受信しました。")
 
 @app.route("/")
 def root():
